@@ -231,7 +231,7 @@ dsh-power-menu/
 看 `%USERPROFILE%\.dsh\dsh-power-menu\` 下的日志；`dsh web` 环境会返回 409（仅支持桌面版）。
 
 **为什么按钮不挂真实 slot？**
-DSH 的 `conversation.session.header.corner` 是单占用槽，已经被侧栏开关占用；`conversation.session.header.utilities` 会排在侧栏左侧；`sidebar.footer.action` 在左下角。要在不修改 DSH 的前提下保持右上角，只能把按钮挂进 `headerCorner` 的 DOM。代价是上游改头部结构时可能失效；插件用 `MutationObserver` 跟随，不再 500ms 轮询。
+DSH 的 `conversation.session.header.corner` 是单占用槽，已经被侧栏开关占用；`conversation.session.header.utilities` 会排在侧栏左侧；`sidebar.footer.action` 在左下角。要在不修改 DSH 的前提下保持右上角，只能把按钮挂进 `headerCorner` 的 DOM。代价是上游改头部结构时可能失效——所以 0.1.24 起不再是静默失效：等 1.2 秒还找不到 `[data-conversation-header-corner]`，按钮就挂到窗口右下角的浮窗上，并在控制台 `console.warn` 一次缺哪个标记，报 bug 时把这一行和 DSH 版本号一起发过来即可。插件用 `MutationObserver` 跟随，不再 500ms 轮询。
 
 **关闭/重启会跳过 profile 收尾吗？**
 0.1.19 起不再硬杀了。helper 会给主窗口发 `WM_ENDSESSION` + `WM_CLOSE`，让桌面壳自己走完 `before-quit → finishQuit → backend.close() → host.stop() → app.quit()`，Cookie / LocalStorage 正常落盘，Host 也自己 flush 会话日志。剩下的是插件自己 spawn 的子进程（computer-use、上下文插件、子 agent 之类）——它们不归 DSH 的关停流程管，主进程退完还可能留着，所以重启前会按 `ExecutablePath` 把同一 exe 的进程全量枚举一遍兜底。实测关闭 2.9 秒、重启 9.6 秒，全程没有强杀；只有兜底那一步会用到 `taskkill`，日志里会明确写出来。

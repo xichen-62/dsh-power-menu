@@ -5,6 +5,30 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.24] - 2026-12-11
+
+### Added
+
+- The power button no longer disappears silently when the host stops rendering
+  `[data-conversation-header-corner]` (the shape of the "装好了但对话里看不到按钮" report):
+  after 1.2 s without that landmark the button mounts as a floating pill in the bottom-right
+  corner of the window, and one `console.warn` names the missing landmark plus the DSH build,
+  so a bug report can say what failed instead of "it just isn't there".
+
+### Changed
+
+- The floating fallback waits 1.2 s: the welcome header renders its corner a moment after the
+  first layout, and without the wait the button would blink in the corner of the window and then
+  jump into the header. It hops back into the header the moment the corner exists.
+
+### Notes
+
+- Still mounted through `shell.overlay` rather than the native
+  `conversation.session.header.utilities` list: that slot is the clean place for a header utility,
+  but it lays out left of the ⋯ menu instead of in the far-right corner the plugin exists to fill,
+  and the single-occupant `header.corner` slot already belongs to the sidebar toggle. The DOM
+  mount is kept, but a missing landmark is now a visible, diagnosable fallback rather than silence.
+
 ## [0.1.23] - 2026-11-22
 
 ### Changed
