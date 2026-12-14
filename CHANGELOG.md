@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Notes
+
+- Verified compatible with DSH Desktop 0.3.0-rc.2 on 2026-12-14 (0.1.24 unchanged):
+  the plugin loads and stays active, the power button mounts in the header corner
+  (`[data-conversation-header-corner]` is still rendered, so the floating fallback is not used),
+  and the refresh/restart actions both work. 0.3.0 added DSH's own expand-panel button to the
+  single-occupant `conversation.session.header.corner` slot; since the plugin appends into
+  `headerCorner` rather than claiming that slot, the two coexist (expand button on the left,
+  power button on the far right).
+
 ## [0.1.24] - 2026-12-11
 
 ### Added
